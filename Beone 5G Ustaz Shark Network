@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeONE 5G - Line Padu Data Melimpah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pulse-btn {
+            animation: pulse-animation 2s infinite;
+        }
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { Phone, Zap, ShieldCheck, Database, CheckCircle, Smartphone, ArrowRight, Star } = lucide;
+
+        // Komponen Header
+        const Header = () => (
+            <nav className="fixed w-full z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-700">
+                <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+                    <div className="text-2xl font-bold tracking-tighter">
+                        <span className="text-white">Be</span><span className="text-orange-500">ONE</span><span className="text-yellow-400 italic ml-1">5G</span>
+                    </div>
+                    <a 
+                        href="#plans" 
+                        className="hidden md:block bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-bold py-2 px-6 rounded-full transition-all shadow-lg transform hover:scale-105"
+                    >
+                        Lihat Pelan
+                    </a>
+                </div>
+            </nav>
+        );
+
+        // Komponen Hero
+        const Hero = () => (
+            <section className="relative pt-32 pb-20 overflow-hidden">
+                {/* Background Blobs */}
+                <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+                    <div className="absolute -top-20 -left-20 w-72 h-72 bg-orange-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+                    <div className="absolute top-0 -right-20 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+                </div>
+
+                <div className="max-w-5xl mx-auto px-4 text-center">
+                    <div className="inline-block px-4 py-1 mb-6 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-semibold text-sm uppercase tracking-wide">
+                        🚀 Geng! Dah Sampai Masa Upgrade!
+                    </div>
+                    <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                        Tukar ke <span className="gradient-text">BeONE</span> Sekarang!
+                    </h1>
+                    <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
+                        Line padu, data melimpah, harga tapau semua! Syarikat Bumiputera, tiada kontrak, tiada SST. Pakai suka hati, tak serabut!
+                    </p>
+                    
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a 
+                            href="https://wa.me/601155320338?text=Saya%20berminat%20dengan%20simkad%20BeONE%205G" 
+                            target="_blank"
+                            className="pulse-btn bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-xl text-lg flex items-center justify-center gap-2 shadow-green-500/20 shadow-xl transition-all"
+                        >
+                            <Phone size={24} /> WhatsApp Sekarang
+                        </a>
+                        <a 
+                            href="#plans"
+                            className="bg-slate-700 hover:bg-slate-600 text-white font-bold py-4 px-8 rounded-xl text-lg flex items-center justify-center gap-2 transition-all border border-slate-600"
+                        >
+                            Lihat Harga <ArrowRight size={20} />
+                        </a>
+                    </div>
+                </div>
+            </section>
+        );
+
+        // Komponen Features
+        const Features = () => {
+            const features = [
+                { icon: <ShieldCheck size={32} />, title: "Syarikat Bumiputera", desc: "Produk tempatan yang diyakini." },
+                { icon: <Zap size={32} />, title: "Line Padu 5G", desc: "Kelajuan internet tanpa kompromi." },
+                { icon: <CheckCircle size={32} />, title: "Tiada Kontrak", desc: "Bebas guna bila-bila masa." },
+                { icon: <Database size={32} />, title: "Data Melimpah", desc: "Kuota besar untuk streaming & gaming." }
+            ];
+
+            return (
+                <section className="py-12 bg-slate-800/50">
+                    <div className="max-w-6xl mx-auto px-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            {features.map((item, index) => (
+                                <div key={index} className="bg-glass p-6 rounded-2xl text-center hover:bg-slate-700/50 transition-colors">
+                                    <div className="text-orange-500 mb-3 flex justify-center">{item.icon}</div>
+                                    <h3 className="font-bold text-lg mb-1">{item.title}</h3>
+                                    <p className="text-slate-400 text-sm">{item.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Komponen Pricing Card
+        const PricingCard = ({ price, data, features, recommended }) => (
+            <div className={`relative rounded-3xl p-6 md:p-8 flex flex-col h-full border-2 transition-transform hover:-translate-y-2 ${recommended ? 'bg-gradient-to-b from-slate-800 to-slate-900 border-orange-500 shadow-2xl shadow-orange-500/20' : 'bg-slate-800 border-slate-700'}`}>
+                {recommended && (
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
+                        <Star size={14} fill="white" /> PALING WIN <Star size={14} fill="white" />
+                    </div>
+                )}
+                
+                <div className="mb-6 text-center">
+                    <h3 className="text-slate-400 font-semibold mb-2 uppercase tracking-wider">{recommended ? 'ULTRA POWER' : 'BASIC POWER'}</h3>
+                    <div className="flex items-baseline justify-center gap-1">
+                        <span className="text-2xl font-bold">RM</span>
+                        <span className="text-6xl font-extrabold text-white">{price}</span>
+                        <span className="text-slate-400">/bulan</span>
+                    </div>
+                </div>
+
+                <div className="bg-slate-700/30 rounded-2xl p-4 mb-6 text-center border border-slate-600/50">
+                    <p className="text-slate-300 text-sm mb-1">Data Highspeed</p>
+                    <p className="text-3xl font-bold text-orange-400">{data}</p>
+                </div>
+
+                <div className="flex-grow space-y-4 mb-8">
+                    {features.map((feat, idx) => (
+                        <div key={idx} className="flex items-center gap-3">
+                            <div className="text-green-400 bg-green-400/10 p-1 rounded-full"><CheckCircle size={16} /></div>
+                            <span className="text-slate-200">{feat}</span>
+                        </div>
+                    ))}
+                </div>
+
+                <a 
+                    href={`https://wa.me/601155320338?text=Salam%20boss%2C%20saya%20nak%20pakej%20RM${price}`}
+                    target="_blank"
+                    className={`w-full py-4 rounded-xl font-bold text-center transition-all ${recommended ? 'bg-gradient-to-r from-orange-500 to-yellow-500 text-white hover:opacity-90' : 'bg-white text-slate-900 hover:bg-slate-200'}`}
+                >
+                    Pilih RM{price}
+                </a>
+            </div>
+        );
+
+        // Komponen Section Pelan
+        const PricingSection = () => (
+            <section id="plans" className="py-20 px-4">
+                <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-16">
+                        <h2 className="text-3xl md:text-5xl font-bold mb-4">Pelan <span className="text-orange-500">BeONE 5G</span></h2>
+                        <p className="text-slate-400 max-w-xl mx-auto">Data besar, speed deras, harga memang tak masuk akal!</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <PricingCard 
+                            price="25"
+                            data="130GB"
+                            features={[
+                                "Unlimited Calls (Semua Rangkaian)",
+                                "130GB Highspeed Internet",
+                                "Tiada Kontrak",
+                                "Blacklist Boleh Apply",
+                                "Tiada Pecahan Kuota"
+                            ]}
+                        />
+                        <PricingCard 
+                            price="35"
+                            data="250GB"
+                            recommended={true}
+                            features={[
+                                "Unlimited Calls (Semua Rangkaian)",
+                                "250GB Highspeed Internet",
+                                "Tiada Kontrak",
+                                "Hotspot Kongsi",
+                                "Auto-Renew Tersedia"
+                            ]}
+                        />
+                    </div>
+                </div>
+            </section>
+        );
+
+        // Komponen Switch (Masalah Telco Lain)
+        const PainPoints = () => (
+            <section className="py-20 bg-slate-900 border-t border-slate-800">
+                <div className="max-w-4xl mx-auto px-4 text-center">
+                    <div className="bg-gradient-to-br from-red-500/10 to-orange-500/10 border border-red-500/20 p-8 rounded-3xl">
+                        <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+                            Masih Kena <span className="text-red-500">"Sembelih"</span> Telco Lama?
+                        </h3>
+                        <p className="text-slate-300 mb-8 text-lg">
+                            Bill melambung? Data sikit tapi mahal? Line asyik loading pusing-pusing? 
+                            <br/><br/>
+                            <span className="font-bold text-white">Inilah masa untuk pindah ke line yang padu tanpa was-was!</span>
+                        </p>
+                        <a 
+                             href="https://wa.me/601155320338?text=Saya%20nak%20tukar%20ke%20BeONE%20sekarang"
+                             className="inline-flex items-center gap-2 bg-white text-red-600 font-bold py-3 px-8 rounded-full hover:bg-slate-100 transition-colors"
+                        >
+                            Selamatkan Duit Anda <ArrowRight size={18} />
+                        </a>
+                    </div>
+                </div>
+            </section>
+        );
+
+        // Footer
+        const Footer = () => (
+            <footer className="bg-black py-10 border-t border-slate-800">
+                <div className="max-w-6xl mx-auto px-4 text-center">
+                    <div className="flex justify-center items-center gap-2 mb-6">
+                        <Smartphone className="text-orange-500" />
+                        <span className="font-bold text-xl text-white">Ustaz Shark Network</span>
+                    </div>
+                    
+                    <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-8 text-sm text-slate-500">
+                        <span>#MURAH</span>
+                        <span>#BeONEPrepaidHQ</span>
+                        <span>#BeONE</span>
+                        <span>#BeONE5G</span>
+                        <span>#ustazsharknetwork</span>
+                    </div>
+
+                    <p className="text-slate-600 text-sm">
+                        &copy; 2024 BeONE Authorized Dealer. All rights reserved.
+                    </p>
+                </div>
+            </footer>
+        );
+
+        // Mobile Sticky CTA
+        const StickyCTA = () => (
+            <div className="fixed bottom-4 left-4 right-4 z-50 md:hidden">
+                <a 
+                    href="https://wa.me/601155320338?text=Hi%20Boss!%20Saya%20nak%20daftar%20BeONE" 
+                    className="w-full bg-green-500 text-white font-bold py-4 rounded-xl shadow-2xl flex items-center justify-center gap-2 animate-bounce-slight"
+                    style={{boxShadow: '0 10px 25px -5px rgba(34, 197, 94, 0.5)'}}
+                >
+                    <Phone size={24} fill="white" /> WhatsApp Boss Sekarang
+                </a>
+            </div>
+        );
+
+        const App = () => {
+            useEffect(() => {
+                // Initialize Lucide icons
+                lucide.createIcons();
+            }, []);
+
+            return (
+                <div className="min-h-screen">
+                    <Header />
+                    <Hero />
+                    <Features />
+                    <PricingSection />
+                    <PainPoints />
+                    <Footer />
+                    <StickyCTA />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+
